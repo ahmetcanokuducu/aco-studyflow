@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aco StudyFlow</title>
+  <meta
+    name="description"
+    content="Derslerini, sınav tarihlerini ve uygun saatlerini girerek otomatik haftalık çalışma planı oluşturan web uygulaması."
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero__content">
+        <p class="hero__eyebrow">Akıllı çalışma planlayıcısı</p>
+        <h1 class="hero__title">Aco StudyFlow</h1>
+        <p class="hero__subtitle">
+          Derslerini ekle, zamanını seç, planını oluştur.
+          Sana özel haftalık çalışma planın saniyeler içinde hazır olsun.
+        </p>
+        <p class="hero__support">
+          Derslerin, sınav tarihlerinin ve uygun olduğun saatlerin analiz edilerek otomatik çalışma planına dönüştürülür.
+        </p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="column column--input">
+        <div id="notification" class="notification hidden" role="alert" aria-live="polite"></div>
+
+        <article class="card">
+          <div class="card__header">
+            <div>
+              <h2 class="card__title">Derslerini Ekle</h2>
+              <p class="card__description">
+                Her ders için ad, zorluk seviyesi ve sınav tarihini belirt.
+              </p>
+            </div>
+          </div>
+
+          <div id="coursesContainer" class="courses"></div>
+
+          <button id="addCourseButton" type="button" class="button button--secondary">
+            + Ders Ekle
+          </button>
+        </article>
+
+        <article class="card">
+          <div class="card__header">
+            <div>
+              <h2 class="card__title">Uygun Olduğun Zamanlar</h2>
+              <p class="card__description">
+                Haftanın hangi günlerinde, hangi saatlerde çalışabileceğini seç.
+              </p>
+            </div>
+          </div>
+
+          <div id="availabilityContainer" class="availability"></div>
+        </article>
+
+        <article class="card">
+          <div class="card__header">
+            <div>
+              <h2 class="card__title">Planı Oluştur</h2>
+              <p class="card__description">
+                Ders bilgilerine ve uygun olduğun zamanlara göre haftalık plan hazırla.
+              </p>
+            </div>
+          </div>
+
+          <div class="actions">
+             <button id="generatePlanButton" type="button" class="button button--primary">
+               Programı Oluştur
+             </button>
+           
+             <button id="resetProgramButton" type="button" class="button button--secondary">
+               Yeni Program Oluştur
+             </button>
+           </div>
+        </article>
+      </section>
+
+      <section class="column column--output" id="printArea">
+        <article class="card">
+          <div class="card__header">
+            <div>
+              <h2 class="card__title">Ders Öncelikleri</h2>
+              <p class="card__description">
+                Zorluk seviyesi ve sınav yakınlığına göre hesaplandı.
+              </p>
+            </div>
+          </div>
+
+          <div id="priorityContainer" class="result-area">
+            <div class="empty-state">
+              Henüz plan oluşturulmadı.
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__header">
+            <div>
+              <h2 class="card__title">Haftalık Planın</h2>
+              <p class="card__description">
+                Çalışma blokların öncelik puanlarına göre dağıtıldı.
+              </p>
+            </div>
+          </div>
+
+          <div id="scheduleContainer" class="result-area">
+            <div class="empty-state">
+              Planını görmek için önce verilerini girip program oluştur.
+            </div>
+          </div>
+        </article>
+
+        <article class="card card--sticky">
+          <div class="card__header">
+            <div>
+              <h2 class="card__title">Planını Kaydet</h2>
+              <p class="card__description">
+                Hazırlanan planı PDF olarak dışa aktar.
+              </p>
+            </div>
+          </div>
+
+          <div class="actions actions--output">
+            <button id="printPlanButton" type="button" class="button button--primary" disabled>
+              PDF Olarak İndir
+            </button>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <section id="printSheet" class="print-sheet" aria-hidden="true">
+    <div class="print-sheet__inner">
+      <header class="print-sheet__header">
+        <h1>Aco StudyFlow - Haftalık Çalışma Planı</h1>
+        <p id="printGeneratedDate"></p>
+      </header>
+  
+      <div id="printWeekGrid" class="print-week-grid"></div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
