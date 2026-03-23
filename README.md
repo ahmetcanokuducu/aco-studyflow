@@ -35,7 +35,7 @@ Bu puana göre dersler sıralanır ve kullanıcının uygun olduğu zaman blokla
 
 ## Canlı Demo
 
-[Canlı sürümü görüntüle](BURAYA_PAGES_LINKI_GELECEK)
+[Canlı sürümü görüntüle](https://ahmetcanokuducu.github.io/aco-studyflow/)
 
 ## Geliştirme Notu
 
@@ -43,4 +43,4 @@ Bu proje, yapay zeka destekli geliştirme yaklaşımıyla kısa sürede fikirden
 
 ## Geliştirme Süreci / Sohbet Kaydı
 
-[Proje geliştirme sohbeti](BURAYA_CHATGPT_SHARE_LINKI_GELECEK)
+[Proje geliştirme sohbeti](https://chatgpt.com/share/69c1926c-1510-8010-92d0-5d3c71096c11)
